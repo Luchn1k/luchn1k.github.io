@@ -2,7 +2,7 @@
 
 /**
  * ============================================================
- *  Portfolio Website — Main Script
+ *  Portfolio Website: Main Script
  *  Pure vanilla JS · Zero dependencies · Production-ready
  * ============================================================
  */
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Initialise theme — default to dark when no preference is stored.
+  // Initialise theme: default to dark when no preference is stored.
   const storedTheme = localStorage.getItem(THEME_KEY);
   applyTheme(storedTheme === 'light' ? 'light' : 'dark');
 
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
         typingEl.textContent = current.substring(0, charIdx);
 
         if (charIdx === current.length) {
-          // Finished typing — pause, then start deleting
+          // Finished typing: pause, then start deleting
           isDeleting = true;
           setTimeout(tick, PAUSE_AFTER);
           return;
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
         typingEl.textContent = current.substring(0, charIdx);
 
         if (charIdx === 0) {
-          // Finished deleting — move to next phrase
+          // Finished deleting: move to next phrase
           isDeleting = false;
           phraseIdx = (phraseIdx + 1) % phrases.length;
           setTimeout(tick, PAUSE_BETWEEN);
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(() => {
       const scrollY = window.scrollY;
 
-      // 4 — Navbar background toggle
+      // 4: Navbar background toggle
       if (navbar) {
         if (scrollY > 50) {
           navbar.classList.add('scrolled');
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // 5 — Active section detection
+      // 5: Active section detection
       // We walk top-to-bottom; the last section whose top has been passed wins.
       let currentId = '';
       const offset = window.innerHeight * 0.35; // look-ahead offset
@@ -308,7 +308,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ──────────────────────────────────────────────
-   *  9. FOOTER YEAR
+   *  9. TILE SPOTLIGHT (cursor-following glow)
+   * ────────────────────────────────────────────── */
+
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.glass-card, .timeline-item').forEach((tile) => {
+      tile.addEventListener('pointermove', (e) => {
+        const r = tile.getBoundingClientRect();
+        tile.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        tile.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  /* ──────────────────────────────────────────────
+   *  10. FOOTER YEAR
    * ────────────────────────────────────────────── */
 
   const yearEl = document.getElementById('footer-year');
